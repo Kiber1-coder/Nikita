@@ -1,0 +1,181 @@
+/* styles.css */
+
+/* Общие стили и сброс отступов */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(145deg, #fbe9f0 0%, #ffe4e9 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    margin: 0;
+    color: #4a4a4a;
+}
+
+/* Шапка */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    width: 100%;
+}
+
+h1 {
+    font-size: 2.5rem;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(5px);
+    display: inline-block;
+    padding: 20px 30px;
+    border-radius: 60px;
+    box-shadow: 0 10px 25px rgba(255, 140, 200, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    color: #b3436b;
+    font-weight: 600;
+    letter-spacing: 1px;
+    line-height: 1.3;
+}
+
+/* Галерея / изображение */
+.galary {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+    width: 100%;
+}
+
+.galary img {
+    max-width: 90%;
+    height: auto;
+    border-radius: 30px;
+    box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1), 0 8px 15px rgba(255, 105, 180, 0.3);
+    border: 5px solid white;
+    transition: transform 0.3s ease;
+}
+
+.galary img:hover {
+    transform: scale(1.02);
+}
+
+/* Открытка с текстом */
+.card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 35px 25px;
+    border-radius: 50px 20px 50px 20px;
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto 40px auto;
+    box-shadow: 0 20px 40px rgba(230, 120, 170, 0.25);
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    text-align: center;
+}
+
+.card p {
+    font-size: 1.3rem;
+    line-height: 1.7;
+    color: #612940;
+    font-weight: 500;
+    word-break: break-word;
+}
+
+/* Кнопка */
+.btn {
+    background: #ff9eb5;
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    font-weight: bold;
+    padding: 18px 40px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 12px 0 #b3436b, 0 10px 25px #ffb6c1;
+    transition: all 0.1s ease-out;
+    border: 2px solid white;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+}
+
+.btn:hover {
+    background: #ffb0c3;
+    transform: translateY(-5px);
+    box-shadow: 0 17px 0 #b3436b, 0 15px 30px #ffb6c1;
+}
+
+.btn:active {
+    transform: translateY(7px);
+    box-shadow: 0 5px 0 #b3436b, 0 10px 20px #ffb6c1;
+}
+
+/* Сюрприз (изначально скрыт) */
+.surprise {
+    background: rgba(255, 240, 245, 0.95);
+    backdrop-filter: blur(8px);
+    padding: 25px 40px;
+    border-radius: 100px;
+    border: 3px dashed #ff69b4;
+    box-shadow: 0 0 30px rgba(255, 20, 147, 0.5);
+    text-align: center;
+    display: none; /* скрыт по умолчанию */
+    max-width: 80%;
+    margin-top: 20px;
+}
+
+.surprise p {
+    font-size: 2.2rem;
+    font-weight: bold;
+    background: linear-gradient(45deg, #d44e7c, #b3284b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.8);
+    letter-spacing: 2px;
+}
+
+/* Если нужно показать сюрприз по клику (добавим немного JS-логики) */
+.surprise.show {
+    display: block;
+    animation: pop 0.5s ease;
+}
+
+/* Анимация появления */
+@keyframes pop {
+    0% {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+    80% {
+        transform: scale(1.1);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Адаптация под мобильные */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 1.8rem;
+        padding: 15px 20px;
+    }
+
+    .card p {
+        font-size: 1.1rem;
+    }
+
+    .btn {
+        font-size: 1.4rem;
+        padding: 15px 25px;
+    }
+
+    .surprise p {
+        font-size: 1.5rem;
+    }
+}
